@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Stock</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>📦 Gestor de Stock</h1>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Data Entry Card -->
+        <div class="card entry-card">
+            <h2>Agregar/Editar Producto</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Nombre del Producto</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory">Categoría</label>
+                    <select id="productCategory" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Limpieza">Limpieza</option>
+                        <option value="Electrónicos">Electrónicos</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Herramientas">Herramientas</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productQuantity">Cantidad</label>
+                        <input type="number" id="productQuantity" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="minStock">Stock Mínimo</label>
+                        <input type="number" id="minStock" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="btn btn-add" id="addBtn">
+                        <span class="btn-icon">➕</span>
+                        Agregar
+                    </button>
+                    <button type="button" class="btn btn-update" id="updateBtn" style="display: none;">
+                        <span class="btn-icon">✏️</span>
+                        Actualizar
+                    </button>
+                    <button type="button" class="btn btn-cancel" id="cancelBtn" style="display: none;">
+                        <span class="btn-icon">❌</span>
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Controls Card -->
+        <div class="card controls-card">
+            <div class="controls-row">
+                <div class="sort-group">
+                    <label for="sortBy">Ordenar por:</label>
+                    <select id="sortBy">
+                        <option value="name">Nombre</option>
+                        <option value="category">Categoría</option>
+                        <option value="quantity">Cantidad</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filterCategory">Filtrar:</label>
+                    <select id="filterCategory">
+                        <option value="">Todas las categorías</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Limpieza">Limpieza</option>
+                        <option value="Electrónicos">Electrónicos</option>
+                        <option value="Ropa">Ropa</option>
+                        <option value="Herramientas">Herramientas</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products List -->
+        <div class="card products-card">
+            <div class="products-header">
+                <h2>Lista de Productos</h2>
+                <span class="product-count" id="productCount">0 productos</span>
+            </div>
+            
+            <div class="products-list" id="productsList">
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <p>No hay productos en el stock</p>
+                    <p class="empty-subtitle">Agrega tu primer producto usando el formulario de arriba</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-icon" id="modalIcon">ℹ️</span>
+                <h3 id="modalTitle">Información</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="modalOkBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-icon">⚠️</span>
+                <h3>Confirmar Eliminación</h3>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que quieres eliminar este producto?</p>
+                <p class="delete-product-name" id="deleteProductName"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" id="deleteModalCancelBtn">Cancelar</button>
+                <button class="btn btn-danger" id="deleteModalConfirmBtn">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
